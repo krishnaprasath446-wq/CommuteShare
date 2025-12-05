@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CommuteShare - Share Your Ride</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" xintegrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Custom Styles -->
+    <style>
+        :root {
+            --bs-body-bg: #f8f9fa;
+            --bs-body-color: #212529;
+            --bs-card-bg: #fff;
+            --bs-card-border-color: rgba(0, 0, 0, 0.175);
+            --bs-form-control-bg: #fff;
+            --bs-form-control-color: #212529;
+            --text-muted: #6c757d;
+            --bs-dark-text: #212529;
+        }
+
+        body.dark-mode {
+            --bs-body-bg: #212529;
+            --bs-body-color: #dee2e6;
+            --bs-card-bg: #343a40;
+            --bs-card-border-color: rgba(255, 255, 255, 0.125);
+            --bs-form-control-bg: #495057;
+            --bs-form-control-color: #ced4da;
+            --text-muted: #adb5bd;
+            --bs-dark-text: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bs-body-bg);
+            color: var(--bs-body-color);
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .navbar-brand .brand-color {
+            color: #4f46e5; /* Indigo */
+        }
+        .text-dark {
+             color: var(--bs-dark-text) !important;
+        }
+        .hero-section {
+            background: linear-gradient(rgba(29, 39, 59, 0.7), rgba(29, 39, 59, 0.7)), url('https://images.unsplash.com/photo-1570129477492-45c003edd2be?q=80&w=2070&auto=format&fit=crop') no-repeat center center/cover;
+            color: white;
+        }
+        .icon-circle {
+            width: 80px;
+            height: 80px;
+            background-color: #e0e7ff; /* Light Indigo */
+            color: #4f46e5; /* Indigo */
+        }
+        .btn-primary {
+            background-color: #4f46e5;
+            border-color: #4f46e5;
+        }
+        .btn-primary:hover {
+            background-color: #4338ca;
+            border-color: #4338ca;
+        }
+        .card {
+            background-color: var(--bs-card-bg);
+            border-color: var(--bs-card-border-color);
+            transition: background-color 0.3s;
+        }
+        .form-control {
+            background-color: var(--bs-form-control-bg);
+            color: var(--bs-form-control-color);
+            border: none;
+        }
+        .form-control::placeholder {
+            color: var(--text-muted);
+        }
+        .form-control:focus {
+             background-color: var(--bs-form-control-bg);
+             color: var(--bs-form-control-color);
+        }
+        .text-muted {
+            color: var(--text-muted) !important;
+        }
+        .bg-white {
+            background-color: var(--bs-card-bg) !important;
+        }
+        /*
+        .navbar-toggler-icon {
+            filter: var(--bs-body-color) == #dee2e6 ? invert(1) : none;
+        }
+            */
+        body.dark-mode .navbar-toggler-icon {
+            filter: invert(1);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <nav class="navbar navbar-expand-lg bg-white shadow-sm fixed-top">
+            <div class="container">
+                <a class="navbar-brand fs-4 fw-bold text-dark" href="index.html">
+                    <i class="fas fa-car-side brand-color"></i> Commute<span class="brand-color">Share</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto align-items-lg-center">
+                        <li class="nav-item">
+                            <a class="nav-link active text-dark" aria-current="page" href="#">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" href="rides.html">Find a Ride</a>
+                        </li>
+                         <li class="nav-item">
+                            <a class="nav-link text-dark" href="offferide.html">Offer a Ride</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="btn btn-primary rounded-pill px-4" href="login.html">Login</a>
+                        </li>
+                        <li class="nav-item ms-lg-3 d-flex align-items-center">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" role="switch" id="darkModeToggle">
+                                <label class="form-check-label" for="darkModeToggle"><i id="darkModeIcon" class="fas fa-moon"></i></label>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section text-center py-5">
+            <div class="container" style="padding-top: 100px; padding-bottom: 100px;">
+                <h1 class="display-4 fw-bold mb-3">Share Your Commute, Save Your Planet</h1>
+                <p class="lead mb-4 mx-auto" style="max-width: 700px;">Find or offer rides for your daily commute in <span class="namma" style="color: #4f46e5;">Namma Chennai.</span> Save money, reduce traffic, and make new friends along the way.</p>
+                <div class="card p-3 rounded-pill shadow-lg mx-auto" style="max-width: 800px;">
+                    <form class="row g-2 align-items-center">
+                        <div class="col-md">
+                            <input type="text" class="form-control form-control-lg rounded-pill" placeholder="Leaving from...">
+                        </div>
+                        <div class="col-md">
+                            <input type="text" class="form-control form-control-lg rounded-pill" placeholder="Going to...">
+                        </div>
+                        <div class="col-md-auto">
+                            <button type="submit" class="btn btn-primary btn-lg w-100 rounded-pill px-4">
+                                <i class="fas fa-search me-2"></i>Find a Ride
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section class="py-5 bg-white">
+            <div class="container text-center">
+                <h2 class="fw-bold text-dark mb-3">How It Works</h2>
+                <p class="text-muted mb-5">Get started in just a few simple steps.</p>
+                <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <div class="icon-circle rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3">
+                            <i class="fas fa-search-location fs-2"></i>
+                        </div>
+                        <h3 class="fs-5 fw-semibold text-dark mb-2">Search for a Ride</h3>
+                        <p class="text-muted">Enter your destination and find commuters heading your way.</p>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="icon-circle rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3">
+                            <i class="fas fa-calendar-check fs-2"></i>
+                        </div>
+                        <h3 class="fs-5 fw-semibold text-dark mb-2">Book & Confirm</h3>
+                        <p class="text-muted">Choose a ride that fits your schedule and book your seat instantly.</p>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="icon-circle rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3">
+                            <i class="fas fa-car fs-2"></i>
+                        </div>
+                        <h3 class="fs-5 fw-semibold text-dark mb-2">Travel Together</h3>
+                        <p class="text-muted">Meet your ride-sharer and enjoy a comfortable and affordable trip.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us Section -->
+        <section class="py-5">
+            <div class="container">
+                <h2 class="fw-bold text-dark text-center mb-5">Why CommuteShare?</h2>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="card h-100 p-4 text-center border-0 shadow-sm">
+                            <i class="fas fa-wallet fs-1 mb-3" style="color: #6366f1;"></i>
+                            <div class="card-body">
+                                <h3 class="card-title fs-5 fw-semibold text-dark">Save Money</h3>
+                                <p class="card-text text-muted">Share the cost of fuel and vehicle maintenance. Keep more money in your pocket every month.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-100 p-4 text-center border-0 shadow-sm">
+                            <i class="fas fa-leaf fs-1 mb-3 text-success"></i>
+                            <div class="card-body">
+                                <h3 class="card-title fs-5 fw-semibold text-dark">Reduce Your Footprint</h3>
+                                <p class="card-text text-muted">Fewer cars on the road means less CO2 emissions and a healthier planet for everyone.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-100 p-4 text-center border-0 shadow-sm">
+                            <i class="fas fa-users fs-1 mb-3 text-primary"></i>
+                            <div class="card-body">
+                                <h3 class="card-title fs-5 fw-semibold text-dark">Build Community</h3>
+                                <p class="card-text text-muted">Connect with colleagues and neighbors. Turn a boring commute into an enjoyable social experience.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-2">&copy; 2025 CommuteShare. No rights reserved.</p>
+            <div>
+                <a href="#" class="text-white me-3"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="text-white"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" xintegrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Dark Mode Toggle Script -->
+    <script>
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const darkModeIcon = document.getElementById('darkModeIcon');
+        const body = document.body;
+
+        // Function to set the theme and icon
+        function setTheme(isDark) {
+            body.classList.toggle('dark-mode', isDark);
+            darkModeToggle.checked = isDark;
+            darkModeIcon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
+        }
+
+        // Event listener for the toggle switch
+        darkModeToggle.addEventListener('click', () => {
+            const isDark = darkModeToggle.checked;
+            localStorage.setItem('darkMode', isDark);
+            setTheme(isDark);
+        });
+
+        // Set initial theme on page load
+        const initialIsDark = localStorage.getItem('darkMode') === 'true' || 
+                              (localStorage.getItem('darkMode') === null && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        setTheme(initialIsDark);
+    </script>
+</body>
+</html>

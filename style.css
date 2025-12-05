@@ -1,0 +1,87 @@
+/* Import Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* Apply base styles */
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+/* Custom styles for the hero section background */
+.hero-section {
+    background: linear-gradient(rgba(29, 39, 59, 0.7), rgba(29, 39, 59, 0.7)), url('https://images.unsplash.com/photo-1570129477492-45c003edd2be?q=80&w=2070&auto=format&fit=crop') no-repeat center center/cover;
+}
+
+/* Styles for login/signup forms (for when you create those pages) */
+.form-container {
+    max-width: 420px;
+    margin: 4rem auto;
+    padding: 2rem;
+    background-color: white;
+    border-radius: 0.75rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.form-container h2 {
+    font-size: 1.875rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: #1f2937; /* gray-800 */
+}
+
+.form-container .input-group {
+    margin-bottom: 1.25rem;
+}
+
+.form-container label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    color: #4b5563; /* gray-600 */
+}
+
+.form-container input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid #d1d5db; /* gray-300 */
+    border-radius: 0.5rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-container input:focus {
+    outline: none;
+    border-color: #4f46e5; /* indigo-600 */
+    box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.3);
+}
+
+.form-container .btn-primary {
+    width: 100%;
+    background-color: #4f46e5; /* indigo-600 */
+    color: white;
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.form-container .btn-primary:hover {
+    background-color: #4338ca; /* indigo-700 */
+}
+
+.form-container .form-footer-text {
+    text-align: center;
+    margin-top: 1rem;
+    color: #6b7280; /* gray-500 */
+}
+
+.form-container .form-footer-text a {
+    color: #4f46e5; /* indigo-600 */
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.form-container .form-footer-text a:hover {
+    text-decoration: underline;
+}
